@@ -22,52 +22,55 @@
     </script>
 
     <style>
+        @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("./assets/fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+        @font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("./assets/fonts/barlow-latin-500-normal.woff2") format("woff2"); }
+        @font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("./assets/fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); }
+
         :root {
-            --bg: #f7f7f5; --surface: #ffffff; --text: #1d201e; --text-2: #434945;
-            --muted: #6a706b; --border: #e0e2de; --border-strong: #cfd2cd;
-            --accent: #557462; --accent-soft: #e8efe9; --on-accent: #ffffff;
+            --paper: #f4f5f3; --ink: #17212b; --graphite: #48535d; --muted: #6b757e;
+            --rule: #c6cdd2; --accent: #3e6b55;
         }
         @media (prefers-color-scheme: dark) {
             :root:not(.light) {
-                --bg: #161817; --surface: #1e211f; --text: #eeeeeb; --text-2: #c9ccc8;
-                --muted: #9ba09c; --border: #303431; --border-strong: #3e433f;
-                --accent: #9eb5a6; --accent-soft: #24302a; --on-accent: #142019;
+                --paper: #11161a; --ink: #e7ebee; --graphite: #b4bdc4; --muted: #8d979f;
+                --rule: #3a444b; --accent: #8dbba3;
             }
         }
         html.dark {
-            --bg: #161817; --surface: #1e211f; --text: #eeeeeb; --text-2: #c9ccc8;
-            --muted: #9ba09c; --border: #303431; --border-strong: #3e433f;
-            --accent: #9eb5a6; --accent-soft: #24302a; --on-accent: #142019;
+            --paper: #11161a; --ink: #e7ebee; --graphite: #b4bdc4; --muted: #8d979f;
+            --rule: #3a444b; --accent: #8dbba3;
         }
         html[lang="de"] [lang="en"], html[lang="en"] [lang="de"] { display: none !important; }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background: var(--bg); color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-            font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+            background: var(--paper); color: var(--ink);
+            font-family: "Barlow", "Segoe UI", Helvetica, Arial, sans-serif;
+            font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
         }
         a { color: var(--accent); }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
         .container { width: min(760px, calc(100% - 32px)); margin: 0 auto; }
 
-        nav { border-bottom: 1px solid var(--border); }
-        .nav-inner { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-        .back { color: var(--text); font-weight: 600; font-size: .95rem; text-decoration: none; }
+        nav { border-bottom: 1px solid var(--rule); }
+        .nav-inner { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .back { color: var(--ink); font-weight: 500; text-decoration: none; }
         .back:hover { color: var(--accent); }
-        .seg { display: inline-flex; height: 34px; padding: 3px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); }
-        .seg button { min-width: 34px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); font: 600 .74rem/1 inherit; font-family: inherit; letter-spacing: .04em; cursor: pointer; }
-        .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+        .seg { display: inline-flex; height: 32px; border: 1px solid var(--rule); }
+        .seg button { min-width: 36px; border: 0; background: transparent; color: var(--muted); font: 500 .8rem/1 "Barlow", sans-serif; letter-spacing: .04em; cursor: pointer; }
+        .seg button + button { border-left: 1px solid var(--rule); }
+        .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
         main { padding: 48px 0 64px; }
-        h1 { font-size: 2rem; font-weight: 620; letter-spacing: -.02em; margin-bottom: 8px; }
-        .stand { color: var(--muted); font-size: .88rem; margin-bottom: 36px; }
-        h2 { font-size: 1.05rem; font-weight: 620; margin: 30px 0 8px; }
-        p, li { color: var(--text-2); }
+        h1 { font-family: "Barlow Semi Condensed", "Barlow", sans-serif; font-weight: 600; font-size: 2.4rem; line-height: 1.05; margin-bottom: 8px; }
+        .stand { color: var(--muted); font-size: .9rem; margin-bottom: 36px; }
+        h2 { font-family: "Barlow Semi Condensed", "Barlow", sans-serif; font-weight: 600; font-size: 1.3rem; margin: 32px 0 8px; }
+        p, li { color: var(--graphite); }
         p + p { margin-top: 10px; }
         ul { margin: 8px 0 0 20px; }
         li + li { margin-top: 4px; }
 
-        footer { border-top: 1px solid var(--border); padding: 24px 0 32px; color: var(--muted); font-size: .8rem; }
+        footer { border-top: 1.5px solid var(--ink); padding: 18px 0 30px; color: var(--muted); font-size: .88rem; }
     </style>
 </head>
 <body>
@@ -75,8 +78,8 @@
 <nav>
     <div class="container nav-inner">
         <a class="back" href="./">
-            <span lang="de">← Zurück zur Startseite</span>
-            <span lang="en">← Back to homepage</span>
+            <span lang="de">Zurück zur Startseite</span>
+            <span lang="en">Back to homepage</span>
         </a>
         <div class="seg" role="group" aria-label="Sprache / Language">
             <button type="button" data-set-lang="de" aria-pressed="true">DE</button>
@@ -164,7 +167,7 @@
 </main>
 
 <footer>
-    <div class="container">© 2026 Deno Feuerriegel · Hamburg</div>
+    <div class="container">© 2026 Deno Feuerriegel, Hamburg</div>
 </footer>
 
 <script>
